@@ -27,3 +27,22 @@
 })();
 
 ;(()=>{const v=document.querySelector('.fs-energy-video');if(!v)return;const motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=false;function update(){if(motion.matches||!visible){v.pause();return;}if(!v.getAttribute('src'))v.src=v.dataset.src;v.muted=true;v.play().catch(()=>v.classList.remove('is-playing'));}v.addEventListener('playing',()=>v.classList.add('is-playing'));v.addEventListener('error',()=>v.classList.remove('is-playing'));if(motion.addEventListener)motion.addEventListener('change',update);else if(motion.addListener)motion.addListener(update);if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();},{threshold:.1}).observe(v.parentElement);}else{visible=true;update();}})();
+
+;(()=>{
+ const v=document.querySelector('.fs-hero-video');if(!v)return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');let visible=true;
+ function update(){
+   if(motion.matches||!visible||document.hidden){v.pause();return;}
+   if(!v.getAttribute('src'))v.src=v.dataset.src;
+   v.muted=true;v.defaultMuted=true;
+   v.defaultPlaybackRate=1;v.playbackRate=1;
+   v.play().catch(()=>v.classList.remove('is-playing'));
+ }
+ v.addEventListener('loadedmetadata',()=>{v.defaultPlaybackRate=1;v.playbackRate=1;});
+ v.addEventListener('playing',()=>v.classList.add('is-playing'));
+ v.addEventListener('error',()=>v.classList.remove('is-playing'));
+ document.addEventListener('visibilitychange',update);
+ if(motion.addEventListener)motion.addEventListener('change',update);else if(motion.addListener)motion.addListener(update);
+ if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();},{threshold:.05}).observe(v.closest('.fs-hero'));
+ update();
+})();
