@@ -43,6 +43,17 @@
 
   let items = [];
   let current = 0;
+  let allItems = [];
+  let filter = 'all';
+  const filterButtons = [...document.querySelectorAll('[data-filter]')];
+  const count = document.getElementById('mediaCount');
+  function applyFilter(){
+    items = filter === 'all' ? allItems : allItems.filter(item => item.type === filter);
+    filterButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    if(count) count.textContent = `${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}`;
+    render();
+  }
+  filterButtons.forEach(b => b.addEventListener('click', () => { filter = b.dataset.filter; applyFilter(); }));
 
   function setLoading(message){
     grid.innerHTML = `<div class="media-wall__loading">${escapeHtml(message)}</div>`;
@@ -132,15 +143,15 @@
   function tileMarkup(item, index){
     if(item.type === 'video'){
       return `
-        <button class="media-tile" type="button" data-media-index="${index}" aria-label="${escapeHtml(item.alt)} öffnen">
+        <button class="media-tile" type="button" data-media-index="${index}" data-type="${item.type}" aria-label="${escapeHtml(item.alt)} öffnen">
           <span class="media-tile__badge">${escapeHtml(item.label)}</span>
-          <video class="media-tile__media" src="${escapeHtml(item.src)}" ${item.poster ? `poster="${escapeHtml(item.poster)}"` : ''} muted playsinline preload="metadata"></video>
+          ${item.poster ? `<img class="media-tile__media" src="${escapeHtml(item.poster)}" alt="" loading="lazy" decoding="async"/>` : `<video class="media-tile__media" src="${escapeHtml(item.src)}" muted playsinline preload="metadata"></video>`}
           <span class="media-tile__name">${escapeHtml(item.title)}</span>
         </button>`;
     }
 
     return `
-      <button class="media-tile" type="button" data-media-index="${index}" aria-label="${escapeHtml(item.alt)} öffnen">
+      <button class="media-tile" type="button" data-media-index="${index}" data-type="${item.type}" aria-label="${escapeHtml(item.alt)} öffnen">
         <span class="media-tile__badge">${escapeHtml(item.label)}</span>
         <img class="media-tile__media" src="${escapeHtml(item.src)}" ${item.fallback ? `data-fallback="${escapeHtml(item.fallback)}"` : ''} alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async"/>
         <span class="media-tile__name">${escapeHtml(item.title)}</span>
@@ -149,7 +160,7 @@
 
   function render(){
     if(!items.length){
-      grid.innerHTML = '<div class="media-wall__loading">Aktuell sind noch keine unterstützten Bilder oder Videos im Media-Ordner vorhanden.</div>';
+      grid.innerHTML = '<div class="media-wall__loading">Für diese Auswahl sind aktuell keine Medien vorhanden.</div>';
       return;
     }
 
@@ -191,6 +202,7 @@
     lightbox.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
     stage.innerHTML = '';
+    if(allItems.length) applyFilter();
   }
 
   async function fetchJson(url){
@@ -434,5 +446,21 @@
     items = normalizeList(fallbackItems, document.baseURI);
   }
 
-  render();
+  allItems = items;
+  applyFilter();
+  // Refresh from the published repository, preserving local poster images.
+  const repo = inferGithubRepository() || (/^(www\.)?flenssabers\.de$/i.test(location.hostname) ? 'VergissNIXAPP/FlensSabers' : '');
+  if(repo){
+    const remote = await loadGithubRepository(repo, config.branch || 'main');
+    if(remote.length){
+      const known = new Set(allItems.map(item => safeDecode(new URL(item.src).pathname.split('/').pop())));
+      const additions = remote.filter(item => !known.has(safeDecode(new URL(item.src).pathname.split('/').pop())));
+      if(additions.length){allItems = naturalSort([...allItems,...additions]);if(!lightbox.classList.contains('is-open')) applyFilter();}
+    }
+  } else if(['localhost','127.0.0.1'].includes(location.hostname)) {
+    const local = await loadDirectoryIndex();
+    const known = new Set(allItems.map(item => item.src));
+    const additions = local.filter(item => !known.has(item.src));
+    if(additions.length){allItems=naturalSort([...allItems,...additions]);if(!lightbox.classList.contains('is-open')) applyFilter();}
+  }
 })();

@@ -1,0 +1,175 @@
+[
+  {
+    "src": "1.mp4",
+    "name": "1.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 1"
+  },
+  {
+    "src": "10.jpg",
+    "name": "10.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 2"
+  },
+  {
+    "src": "111.jpg",
+    "name": "111.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 3"
+  },
+  {
+    "src": "2.mp4",
+    "name": "2.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 4",
+    "poster": "../images/media-posters/clip-4.webp"
+  },
+  {
+    "src": "3.jpg",
+    "name": "3.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 5"
+  },
+  {
+    "src": "4.jpg",
+    "name": "4.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 6"
+  },
+  {
+    "src": "5.jpg",
+    "name": "5.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 7"
+  },
+  {
+    "src": "6.jpg",
+    "name": "6.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 8"
+  },
+  {
+    "src": "7.jpg",
+    "name": "7.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 9"
+  },
+  {
+    "src": "8.jpg",
+    "name": "8.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 10"
+  },
+  {
+    "src": "9.jpg",
+    "name": "9.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 11"
+  },
+  {
+    "src": "Can%E2%80%98t%20stop%E2%80%A6%20spinning%21%20Ein%20bisschen%20Wirbel%20und%20W%C3%BCrfe%20wurden%20auch%20ge%C3%BCbt%20-%20ob%20mit%20einem%20oder%20mit%20zw.mp4",
+    "name": "Can‘t stop… spinning! Ein bisschen Wirbel und Würfe wurden auch geübt - ob mit einem oder mit zw.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 12",
+    "poster": "../images/media-posters/clip-12.webp"
+  },
+  {
+    "src": "VID-20240624-WA0000.mp4",
+    "name": "VID-20240624-WA0000.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 13",
+    "poster": "../images/media-posters/clip-13.webp"
+  },
+  {
+    "src": "VID-20240628-WA0001.mp4",
+    "name": "VID-20240628-WA0001.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 14",
+    "poster": "../images/media-posters/clip-14.webp"
+  },
+  {
+    "src": "VID-20240628-WA0002.mp4",
+    "name": "VID-20240628-WA0002.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 15",
+    "poster": "../images/media-posters/clip-15.webp"
+  },
+  {
+    "src": "VID-20240709-WA0002.mp4",
+    "name": "VID-20240709-WA0002.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 16",
+    "poster": "../images/media-posters/clip-16.webp"
+  },
+  {
+    "src": "VID-20240709-WA0003.mp4",
+    "name": "VID-20240709-WA0003.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 17",
+    "poster": "../images/media-posters/clip-17.webp"
+  },
+  {
+    "src": "VID-20240709-WA0005.mp4",
+    "name": "VID-20240709-WA0005.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 18",
+    "poster": "../images/media-posters/clip-18.webp"
+  },
+  {
+    "src": "VID-20240709-WA0009.mp4",
+    "name": "VID-20240709-WA0009.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 19",
+    "poster": "../images/media-posters/clip-19.webp"
+  },
+  {
+    "src": "VID-20240709-WA0017.mp4",
+    "name": "VID-20240709-WA0017.mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 20",
+    "poster": "../images/media-posters/clip-20.webp"
+  },
+  {
+    "src": "Vom%2024.04-27.04.2025%20durften%20wir%20unser%20K%C3%B6nnen%20im%20UCI%20Kino%20in%20Flensburg%20zeigen.%20Anlass%20daf%C3%BCr%20war%20.mp4",
+    "name": "Vom 24.04-27.04.2025 durften wir unser Können im UCI Kino in Flensburg zeigen. Anlass dafür war .mp4",
+    "type": "video",
+    "title": "FlensSabers – Video 21",
+    "poster": "../images/media-posters/clip-21.webp"
+  },
+  {
+    "src": "get%20%281%29.jpg",
+    "name": "get (1).jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 22"
+  },
+  {
+    "src": "get%20%282%29.jpg",
+    "name": "get (2).jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 23"
+  },
+  {
+    "src": "get%20%283%29.jpg",
+    "name": "get (3).jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 24"
+  },
+  {
+    "src": "get%20%284%29.jpg",
+    "name": "get (4).jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 25"
+  },
+  {
+    "src": "get%20%285%29.jpg",
+    "name": "get (5).jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 26"
+  },
+  {
+    "src": "get.jpg",
+    "name": "get.jpg",
+    "type": "image",
+    "title": "FlensSabers – Foto 27"
+  }
+]

@@ -1,0 +1,5 @@
+FLENSSABERS / HYPERSPACE EDITION
+Öffentliche Startseite und Mediengalerie: index.html, media.html, hyperspace.css, hyperspace.js.
+Installation: Inhalt des Ordners FlensSabers in den bisherigen Website-Ordner kopieren. Alle Medien, vorhandene Navigation, Mitglieder- und Trainer-Anwendungen sind enthalten.
+Neu: zentrierter PSV-Kopf, große Wortmarke, Parallaxeffekt, interaktives virtuelles Laserschwert mit vier Farben, Video-Sektion und FAQ. Light/Dark-Mode unverändert nutzbar.
+Hinweis: Der vorhandene clientseitige Mitgliederzugang wurde nicht verändert; er ersetzt keine serverseitige Zugriffskontrolle. Die Live-Firebase-Anbindung und Video-Wiedergabe wurden nicht getestet. Externe Schriftarten bleiben optional; die Website verwendet bei Nichtverfügbarkeit Systemschriften.
