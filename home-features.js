@@ -20,10 +20,6 @@
   gate?.querySelectorAll('[data-gate-close]').forEach(el=>el.addEventListener('click',()=>gate.close()));
   gate?.addEventListener('click',e=>{if(e.target===gate)gate.close();});
   gate?.addEventListener('close',()=>{pass.value='';error.textContent='';opener?.focus();});
-  const side=document.querySelector('[data-side-toggle]');
-  function setSide(dark){document.body.classList.toggle('fs-dark-mode',dark);side?.setAttribute('aria-pressed',String(dark));if(side)side.textContent=dark?'DARK SIDE':'LIGHT SIDE';}
-  setSide(read('localStorage','fs_cinema_side')==='dark');
-  side?.addEventListener('click',()=>{const dark=!document.body.classList.contains('fs-dark-mode');setSide(dark);write('localStorage','fs_cinema_side',dark?'dark':'light');});
   // Play the event video once it enters the viewport. Keep native controls and user pauses.
   const eventVideo = document.querySelector('[data-event-autoplay]');
   if (eventVideo) {

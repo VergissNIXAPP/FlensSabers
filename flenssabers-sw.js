@@ -1,4 +1,4 @@
-const CACHE = 'flenssabers-apps-v2026-12-logo2';
+const CACHE = 'flenssabers-apps-v2026-12-red1';
 const CORE = [
   "./members.html",
   "./styles.css",
@@ -21,7 +21,7 @@ const CORE = [
   "./trainer.webmanifest",
   "./icons/trainer-app-192.png",
   "./icons/trainer-app-512.png",
-  "./next-generation.css?v=1"
+  "./next-generation.css?v=20261211-red1"
 ];
 const urls = new Set(CORE.map(f=>new URL(f,self.location.href).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
