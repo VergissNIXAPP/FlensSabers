@@ -1,22 +1,5 @@
 (() => {
   'use strict';
-  const stage=document.querySelector('.hx-lab-stage'), ignite=document.querySelector('.hx-ignite');
-  if(stage && ignite){
-    const buttons=[...document.querySelectorAll('[data-crystal]')], status=document.querySelector('.hx-lab-status');
-    let active=false, crystal='cyan';
-    const labels={cyan:'Blau',red:'Rot',green:'Grün',purple:'Violett'};
-    function update(){
-      stage.dataset.crystalStage=crystal;
-      stage.classList.toggle('is-ignited',active);
-      ignite.setAttribute('aria-pressed',String(active));
-      ignite.lastElementChild.textContent=active?'Laserschwert deaktivieren':'Laserschwert aktivieren';
-      stage.querySelector('.hx-stage-status').textContent=active?'ONLINE':'STANDBY';
-      status.textContent=active?`Klinge aktiv · ${labels[crystal]}`:`System bereit · ${labels[crystal]} gewählt`;
-      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.crystal===crystal)));
-    }
-    buttons.forEach(b=>b.addEventListener('click',()=>{crystal=b.dataset.crystal;update();}));
-    ignite.addEventListener('click',()=>{active=!active;update();});update();
-  }
   const hero=document.querySelector('.fs-hero');
   if(hero && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
     hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--hx-x',`${((e.clientX-r.left)/r.width-.5)*16}px`);hero.style.setProperty('--hx-y',`${((e.clientY-r.top)/r.height-.5)*16}px`);},{passive:true});

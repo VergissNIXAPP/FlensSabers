@@ -11,8 +11,8 @@
     "standalone",
     "window-controls-overlay"
   ],
-  "background_color": "#06070b",
-  "theme_color": "#06070b",
+  "background_color": "#05080d",
+  "theme_color": "#05080d",
   "orientation": "any",
   "icons": [
     {

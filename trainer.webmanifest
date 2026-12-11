@@ -7,9 +7,12 @@
   "start_url": "./trainer.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "window-controls-overlay"],
-  "background_color": "#06070b",
-  "theme_color": "#06070b",
+  "display_override": [
+    "standalone",
+    "window-controls-overlay"
+  ],
+  "background_color": "#05080d",
+  "theme_color": "#05080d",
   "orientation": "any",
   "icons": [
     {

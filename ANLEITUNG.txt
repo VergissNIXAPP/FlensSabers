@@ -1,0 +1,16 @@
+FLENSSABERS – NEXT GENERATION / Dezember 2026
+
+STATISCHE WEBSITE (GitHub Pages / bestehender Webspace)
+Den gesamten Inhalt des Website-Ordners (inkl. index.html, members.html, trainer.html, media.html, JavaScript, CSS und Unterordnern) in den vorhandenen Veröffentlichungsordner kopieren. Vorher sichern, bevorzugt in einem separaten Test-Branch. Nicht einzelne Dateien mischen. Bestehende Domain-/Hosting-Einstellungen unverändert lassen. Für lokale Vorschau einen HTTP-Server verwenden, z.B. python -m http.server 8000, danach http://localhost:8000 öffnen. Service Worker benötigen HTTPS oder localhost.
+
+GEHEIMER ZUGANG
+Wie bisher sechs schnelle Betätigungen des Logos im unteren Mitmachen-Bereich. Zusätzlich funktioniert das Footer-Logo ganz unten. Die ursprüngliche Passwortprüfung sowie Session-, LocalStorage- und Cookie-Schlüssel wurden übernommen. Bei bereits gespeichertem Zugang erfolgt wie vorher die direkte Weiterleitung. Trainer Remote ist unter trainer.html und im eingeloggten Mitgliederbereich erreichbar.
+
+ÜBERNOMMEN
+Mitgliederbereich mit Live-Ticker, Kalender, Merch/Warenkorb und Bestelllogik; Trainer Remote mit Termin- und Ticker-Verwaltung; Firebase/Firestore-Konfiguration, Datenpfad und Live-Skripte; Media-Archiv mit Filter/Lightbox, Fotos/Videos; App-Manifeste, Icons, PWA-Installation; FAQ, Trainingsvideo, Farbmodus, Trainingszeiten, Teamfoto und neues Eventvideo. Die statische Startseite stammt aus den neuen JSX-Komponenten; sie verwendet CSS-/Canvas-Animationen statt der Next.js-spezifischen Motion-/Three.js-Runtime. Trainingszeiten sind in der statischen Fassung als HTML enthalten.
+
+SICHERHEIT UND TESTS
+Die ursprünglichen Passwörter bleiben unverändert. Die alte Passwortprüfung und Zugangsspeicherung sind rein clientseitig und stellen keinen echten serverseitigen Zugriffsschutz dar. Vor Veröffentlichung Firebase Security Rules sowie echte Authentifizierung prüfen; diese wurden nicht geändert. Keinen echten Auftrag auslösen oder Standarddaten zurücksetzen, um die Installation zu testen. Im Test wurden sechs Klicks, Zeitlimit, falsches/richtiges Passwort, Weiterleitung und gespeicherter Login in einer simulierten DOM-Umgebung geprüft. JavaScript-Syntax, lokale Dateiverweise und vorhandene IDs wurden validiert. Live-Datenadapter lokal und mit simuliertem Firebase geprüft; keine Produktivdaten verändert. Ein kompletter Browser-Test war wegen der Browser-Navigationsbeschränkung nicht möglich. Firebase, FullCalendar, EmailJS, echte PWA-Installation und produktiver Deployment-Test sind nicht live verifiziert. Bestehende Firebase-/EmailJS-Konfiguration nicht eigenmächtig geändert.
+
+UPDATE 11.12.2026
+Saber Lab vollständig aus der Startseite entfernt. Teamfoto durch das neue Gruppenfoto ersetzt. Trainingsbereich mit echtem Foto aus media/get (1).jpg. Eventvideo startet bei Sichtbarkeit automatisch stumm (Ton über Videosteuerung aktivierbar). Mitglieder-/Trainer-Dateien und Serverkonfiguration bleiben unverändert.
