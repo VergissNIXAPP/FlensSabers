@@ -36,8 +36,11 @@ body.page-media .fs-footer{background:#090709!important;border-color:#3b2930!imp
 body:is(.page-members,.page-trainer,.page-media) [hidden]{display:none!important;}
 @media(max-width:720px){body:is(.page-members,.page-trainer) .member-hero{padding:24px 18px;}body:is(.page-members,.page-trainer) .member-hero__title{font-size:clamp(34px,9vw,54px);}body:is(.page-members,.page-trainer) .fc .fc-toolbar{flex-wrap:wrap;gap:8px;}body:is(.page-members,.page-trainer) .fc .fc-toolbar-title{font-size:19px;}body.page-trainer .trainer-grid{grid-template-columns:1fr!important;}}
 
+
 /* FS PERMANENT RED BEGIN */
 body:is(.page-media,.page-members,.page-trainer) { --fs-accent:#ff6269; --fs-rgb:255,98,105; --fs-opposite:#ff9b83; --fs-bg:#090709; --fs-panel:#191216; --app-accent:#ff6269; --app-rgb:255,98,105; --app-surface:#191216; --app-border:#3b2930; --accent:#ff6269; --cyan:#ff6269; --red:#ff6269; }
+body.page-media .media-tile { background:var(--fs-bg); border-color:transparent; }
+body.page-media img.media-tile__media { display:block; object-fit:cover; background:var(--fs-bg); }
 body.page-media .fs-saberline { background:linear-gradient(90deg,transparent,#ff6269,transparent)!important; }
 body:is(.page-members,.page-trainer) .fc { --fc-event-bg-color:#71303b; --fc-event-border-color:#b74e59; --fc-button-hover-bg-color:#42232c; }
 /* FS PERMANENT RED END */

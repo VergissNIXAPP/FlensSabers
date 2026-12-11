@@ -177,7 +177,8 @@ footer { padding: 65px 7% 25px; }
 @media(max-width:767px){.join{flex-direction:column;align-items:flex-start;gap:28px}.join>.join-secret{display:block;width:120px;margin:0 auto;opacity:.65}.footer-secret img{width:42px;height:42px}.faq-section{grid-template-columns:1fr;gap:36px}.fs-dialog-inner{padding:25px}.team-image img{height:auto;max-height:650px}.hero-content{padding-top:110px}.hero-content .psv-affiliation{font-size:10px}.hero-content .hero-actions{margin-top:20px}}
 
 /* Keep every person visible in the landscape group photograph. */
-.gallery-grid img.gallery-team-photo { object-fit: contain; background: #120d10; }
+
+
 
 /* FS PERMANENT RED BEGIN */
 :root { --cyan:#ff6269; --bg:#090709; --line:#3b2930; }
@@ -186,9 +187,19 @@ footer { padding: 65px 7% 25px; }
 .button-primary,.header-cta { color:#090709; }
 .button-primary:hover,.header-cta:hover { background:#ff8b89; }
 .join { background:radial-gradient(ellipse at 85% 45%,#40141e 0%,transparent 60%),#100b0e; }
-.team-image { background:#120d10; }
-.team-image img { object-fit:contain; }
+.join>.join-secret { width:min(34vw,420px); opacity:.74; margin-right:2%; }
+.join-secret img { width:100%; height:auto; filter:drop-shadow(0 0 18px rgba(255,98,105,.18)); }
+.team-image { background:#191216; }
+.team-image img { object-fit:contain; display:block; }
 #events video[data-event-loop] { display:block; border:0; cursor:pointer; }
-#galerie .gallery-team-photo { object-fit:contain; background:#120d10 !important; }
-@media (max-width:767px) { .hero-bottom > span:nth-child(2) { display:none; } .team-image img { height:auto; } }
+/* Edge-to-edge gallery: maintain asymmetrical layout, no letterboxing. */
+#galerie .gallery-grid { grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr); align-items:stretch; }
+#galerie .gallery-grid img { display:block; width:100%; min-width:0; height:clamp(240px,30vw,560px); object-fit:cover; object-position:center; background:var(--bg); border:0; }
+#galerie .gallery-grid img.gallery-team-photo { object-position:50% 62%; }
+@media (max-width:767px) {
+  #galerie .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #galerie .gallery-grid img { height:clamp(145px,36vw,260px); }
+  #galerie .gallery-grid img:first-child { grid-column:1/-1; height:auto; aspect-ratio:3/2; }
+}
+@media (max-width:767px) { .hero-bottom > span:nth-child(2) { display:none; } .team-image img { height:auto; } .join>.join-secret { width:150px; opacity:.82; margin:0 auto; } }
 /* FS PERMANENT RED END */
