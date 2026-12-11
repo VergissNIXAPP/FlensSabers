@@ -177,3 +177,6 @@ body.fs-dark-mode { --cyan:#ff727c; }
 .trailer-dialog{width:min(900px,calc(100% - 32px));}.trailer-dialog video{width:100%;margin-top:24px;max-height:70dvh;}
 .faq-list details{border-top:1px solid var(--line);padding:22px 0;}.faq-list details:last-child{border-bottom:1px solid var(--line);}.faq-list summary{cursor:pointer;font-size:16px;font-weight:700;}.faq-list p{color:var(--dim);line-height:1.7;margin-top:14px;}.faq-list a{color:var(--cyan);}
 @media(max-width:767px){.join{flex-direction:column;align-items:flex-start;gap:28px}.join>.join-secret{display:block;width:120px;margin:0 auto;opacity:.65}.footer-secret img{width:42px;height:42px}.faq-section{grid-template-columns:1fr;gap:36px}.fs-dialog-inner{padding:25px}.team-image img{height:auto;max-height:650px}.hero-bottom> .side-toggle{display:block}.hero-content{padding-top:110px}.hero-content .psv-affiliation{font-size:10px}.hero-content .hero-actions{margin-top:20px}}
+
+/* Keep every person visible in the landscape group photograph. */
+.gallery-grid img.gallery-team-photo { object-fit: contain; background: #0a1017; }

@@ -1,4 +1,4 @@
-const CACHE = 'flenssabers-apps-v2026-12-next';
+const CACHE = 'flenssabers-apps-v2026-12-logo2';
 const CORE = [
   "./members.html",
   "./styles.css",
